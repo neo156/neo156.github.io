@@ -1,232 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neo</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niño Espe | IT Student and Designer</title>
+<meta name="description" content="Portfolio of Niño Espe, an IT student in Davao Oriental creating graphic design, websites, and apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000;
+    --white: #fff;
+    --muted: #666;
+    --line: #000;
+    --pad: clamp(1.25rem, 5vw, 4rem);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
 
+  /* Header */
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 4.5rem; }
+  .brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; letter-spacing: -0.01em; }
+  nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+  nav a { text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+  /* Hero */
+  .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem); }
+  .hero p.hi { font-size: 1.1rem; color: var(--muted); margin-bottom: 1rem; }
+  .hero h1 {
+    font-size: clamp(3.5rem, 13vw, 10rem);
+    font-weight: 900;
+    font-stretch: 112%;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .hero .lead { max-width: 34rem; margin-top: 2.5rem; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.55; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+  .btn {
+    display: inline-block; padding: 0.9rem 1.6rem; border: 1px solid var(--black);
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn.solid { background: var(--black); color: var(--white); }
+  .btn.solid:hover { background: var(--white); color: var(--black); }
+  .btn.line:hover { background: var(--black); color: var(--white); }
+
+  /* Sections */
+  section { border-top: 1px solid var(--line); padding: clamp(3rem, 8vw, 6rem) 0; }
+  .sec { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 800px) { .sec { grid-template-columns: 14rem 1fr; gap: 3rem; } }
+  h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+
+  /* Projects */
+  .projects { list-style: none; border-top: 1px solid var(--line); }
+  .project { border-bottom: 1px solid var(--line); padding: 1.75rem 1rem; margin: 0 -1rem; transition: background 0.15s, color 0.15s; }
+  .project:hover { background: var(--black); color: var(--white); }
+  .project h3 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .project p { margin-top: 0.6rem; max-width: 38rem; color: var(--muted); }
+  .project:hover p { color: #bbb; }
+  .project .tags { margin-top: 0.9rem; font-size: 0.9rem; font-weight: 600; }
+
+  /* Education */
+  .timeline { list-style: none; border-left: 1px solid var(--line); margin-left: 0.4rem; }
+  .timeline li { position: relative; padding: 0 0 2rem 1.75rem; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -0.45rem; top: 0.5rem;
+    width: 0.8rem; height: 0.8rem; background: var(--white); border: 1px solid var(--black); border-radius: 50%;
+  }
+  .timeline li.now::before { background: var(--black); }
+  .timeline .yr { font-size: 0.9rem; color: var(--muted); }
+  .timeline h3 { font-size: 1.2rem; font-weight: 700; }
+  .timeline p { color: var(--muted); }
+
+  /* Skills */
+  .skills { list-style: none; display: grid; gap: 1.4rem; }
+  .skill-top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.5rem; }
+  .bar { height: 6px; background: #e5e5e5; }
+  .bar span { display: block; height: 100%; background: var(--black); }
+  .note { margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* Contact */
+  .contact { background: var(--black); color: var(--white); border-top: 0; }
+  .contact h2 { font-size: clamp(2.25rem, 7vw, 5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; max-width: 14ch; }
+  .contact .mail {
+    display: inline-block; margin-top: 2rem; font-size: clamp(1.1rem, 3vw, 1.75rem);
+    font-weight: 600; text-underline-offset: 6px;
+  }
+  .contact a:focus-visible { outline-color: var(--white); }
+  .social { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 3rem; list-style: none; }
+  .social a { text-underline-offset: 4px; }
+  .social a:hover { text-decoration: underline; }
+
+  footer { background: var(--black); color: #999; padding: 1.5rem 0 2.5rem; font-size: 0.875rem; border-top: 1px solid #333; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
 </head>
-
 <body>
 
-    <header>
-        <a class="logo">neo</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Niño Espe</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-        <nav>
-            <a href="mailto:ninoespe01@gmail.com">ninoespe01@gmail.com</a>
-        </nav>
-    </header>
+<main id="top">
+  <div class="wrap hero">
+    <p class="hi">Hello, I am</p>
+    <h1>Niño<br>Espe</h1>
+    <p class="lead">An IT student who designs graphics, websites, and apps. Browse my work below, and get in touch if you'd like to collaborate.</p>
+    <div class="actions">
+      <a class="btn solid" href="#work">View my work</a>
+      <a class="btn line" href="mailto:ninoespe01@gmail.com">Email me</a>
+    </div>
+  </div>
 
-    <div class="scroll-indicator"></div>
+  <section id="work">
+    <div class="wrap sec">
+      <h2>Recent work</h2>
+      <ul class="projects">
+        <li class="project">
+          <h3>FitForge</h3>
+          <p>A fitness app UI/UX design focused on workout tracking and personalized fitness plans.</p>
+          <p class="tags">Figma, UI/UX</p>
+        </li>
+        <li class="project">
+          <h3>GizmoHub</h3>
+          <p>An e-commerce platform for tech gadgets, built with a responsive layout.</p>
+          <p class="tags">Web development, E-commerce</p>
+        </li>
+        <li class="project">
+          <h3>HonestHotel</h3>
+          <p>A hotel management system with room booking and an administrative dashboard.</p>
+          <p class="tags">Laravel, PHP</p>
+        </li>
+        <li class="project">
+          <h3>DORSU Admission</h3>
+          <p>A university admission system for Davao Oriental State University that streamlines the application process.</p>
+          <p class="tags">PHP, Web development</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <section class="home">
-        <div class="home-content">
-            <div class="intro">
-                <h1>HELLO! I AM</h1>
-                <h1>NIÑO ESPE</h1>
-            </div>
-            <p>An IT Student and I create graphic design, websites, website designs, apps. Take a look at my work and feel free to reach out if you'd like to collaborate!</p>
-            <div class="social-icons">
-                <a href="https://www.youtube.com/@espenino5785"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://github.com/neo156"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.instagram.com/nee_o15/"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://web.facebook.com/nino.espe.750"><i class="fa-brands fa-facebook"></i></a>
-            </div>
-            <a href="mailto:ninoespe01@gmail.com" class="btn">CONTACT ME</a>
-        </div>
+  <section id="education">
+    <div class="wrap sec">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <span class="yr">2010 to 2016</span>
+          <h3>Elementary School</h3>
+          <p>Looc Pt. Linao Elementary School</p>
+        </li>
+        <li>
+          <span class="yr">2016 to 2020</span>
+          <h3>Junior High School</h3>
+          <p>Puntalinao National High School</p>
+        </li>
+        <li>
+          <span class="yr">2020 to 2022</span>
+          <h3>Senior High School</h3>
+          <p>Puntalinao National High School</p>
+        </li>
+        <li class="now">
+          <span class="yr">2022 to present</span>
+          <h3>College</h3>
+          <p>Davao Oriental State University</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <div class="home-img">
-            <img src="logo.png" alt="Logo">
-        </div>
-    </section>
+  <section id="skills">
+    <div class="wrap sec">
+      <div>
+        <h2>Skills</h2>
+        <p class="note">Gained as a student at Davao Oriental State University.</p>
+      </div>
+      <ul class="skills">
+        <li><div class="skill-top"><span>WordPress</span><span>99%</span></div><div class="bar"><span style="width:99%"></span></div></li>
+        <li><div class="skill-top"><span>JavaScript</span><span>93%</span></div><div class="bar"><span style="width:93%"></span></div></li>
+        <li><div class="skill-top"><span>Figma</span><span>92%</span></div><div class="bar"><span style="width:92%"></span></div></li>
+        <li><div class="skill-top"><span>HTML</span><span>85%</span></div><div class="bar"><span style="width:85%"></span></div></li>
+        <li><div class="skill-top"><span>Java</span><span>80%</span></div><div class="bar"><span style="width:80%"></span></div></li>
+        <li><div class="skill-top"><span>React</span><span>49%</span></div><div class="bar"><span style="width:49%"></span></div></li>
+      </ul>
+    </div>
+  </section>
 
-    <section class="recent-works">
-        <h2>Recent Works</h2>
-        <div class="carousel-container">
-            <div class="carousel-track">
-                <div class="carousel-slide">
-                    <div class="work-box">
-                        <div class="image-pair">
-                            <img src="figma1.jpg" alt="Recent Work 1">
-                            <img src="figma2.png" alt="Recent Work 1">
-                        </div>
-                        <div class="project-info">
-                            <h3>FITFORGE</h3>
-                            <p class="project-description">A fitness app UI/UX design created in Figma, focusing on workout tracking and personalized fitness plans.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-slide">
-                    <div class="work-box-web">
-                        <div class="image-pair">
-                            <img src="gizmo1.png" alt="Recent Work 2">
-                            <img src="gizmo2.png" alt="Recent Work 2">
-                        </div>
-                        <div class="project-info">
-                            <h3>GizmoHub</h3>
-                            <p class="project-description">An e-commerce platform for tech gadgets, built with modern web technologies and responsive design principles.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-slide">
-                    <div class="work-box-web">
-                        <div class="image-pair">
-                            <img src="laravel1.png" alt="Recent Work 1">
-                            <img src="laravel2.png" alt="Recent Work 1">
-                        </div>
-                        <div class="project-info">
-                            <h3>HONESTHOTEL</h3>
-                            <p class="project-description">A Laravel-based hotel management system with booking capabilities and administrative dashboard.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-slide">
-                    <div class="work-box-web">
-                        <div class="image-pair">
-                            <img src="php0.png" alt="Recent Work 2">
-                            <img src="php1.png" alt="Recent Work 2">
-                        </div>
-                        <div class="project-info">
-                            <h3>DORSU ADMISSION</h3>
-                            <p class="project-description">A PHP-based university admission system for Davao Oriental State University, streamlining the application process.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="carousel-dots"></div>
-    </section>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's work together.</h2>
+      <a class="mail" href="mailto:ninoespe01@gmail.com">ninoespe01@gmail.com</a>
+      <ul class="social">
+        <li><a href="https://github.com/neo156">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@espenino5785">YouTube</a></li>
+        <li><a href="https://www.instagram.com/nee_o15/">Instagram</a></li>
+        <li><a href="https://web.facebook.com/nino.espe.750">Facebook</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
 
-    <section class="schools">
-        <h1 class="myedu">My Education</h1>
+<footer>
+  <div class="wrap">© 2026 Niño Espe. Davao Oriental, Philippines.</div>
+</footer>
 
-        <div class="boxess">
-
-            <div class="coloum">
-
-                <div class="edu">
-                    <div class="looc">
-                      <div class="year-level">
-                        <h2>2010-2016</h2>
-                        <h1 >Elementary School</h1>
-                        <p>Looc Pt. Linao Elementary School</p>
-                      </div>
-                     </div>
-                </div>
-
-                <div class="edu">
-
-                    <div class="year-level">
-                        <h2>2016-2020</h2>
-                        <h1 >Junior High School</h1>
-                        <p>Puntalinao National High School</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="coloum">
-
-                <div class="edu">
-                    <div class="year-level">
-                        <h2>2020-2022</h2>
-                        <h1>Senior High School</h1>
-                        <p>Puntalinao National High School</p>
-                    </div>
-
-                </div>
-
-                <div class="edu">
-                    <div class="year-level">
-                        <h2>2022-Ongoing</h2>
-                        <h1>College</h1>
-                        <p>Davao Oriental State Universiity</p>
-                    </div>
-                </div>
-
-            </div>
-
-
-
-        </div>
-
-
-    </section>
-
-    <section class="skills-section">
-        <h1>My Skills</h1>
-        <p>As a Student of Davao Oriental State University these are the skills I gained</p>
-        <div class="skills-container">
-            <div class="skill">
-                <img src="figma.png" alt="Recent Work 2">
-                <p>92%</p>
-                <h3>Figma</h3>
-            </div>
-            <div class="skill">
-                <img src="java.svg" alt="Recent Work 2">
-                <p>80%</p>
-                <h3>Java</h3>
-            </div>
-            <div class="skill">
-                <img src="html.png" alt="Recent Work 2">
-                <p>85%</p>
-                <h3>HTML</h3>
-            </div>
-            <div class="skill">
-                <img src="wordpress.png" alt="Recent Work 2">
-                <p>99%</p>
-                <h3>WordPress</h3>
-            </div>
-            <div class="skill">
-                <img src="react.png" alt="Recent Work 2">
-                <p>49%</p>
-                <h3>React</h3>
-            </div>
-            <div class="skill">
-                <img src="javascript.png" alt="Recent Work 2">
-                <p>93%</p>
-                <h3>JavaScript</h3>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3 class="footer-title">Neo</h3>
-                <p class="footer-description">Creating digital experiences with passion and precision. Always learning, always growing.</p>
-                <div class="footer-social">
-                    <a href="https://www.youtube.com/@espenino5785"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://github.com/neo156"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.instagram.com/nee_o15/"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://web.facebook.com/nino.espe.750"><i class="fa-brands fa-facebook"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3 class="footer-title">Quick Links</h3>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#recent-works">Projects</a></li>
-                    <li><a href="#schools">Education</a></li>
-                    <li><a href="#skills-section">Skills</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3 class="footer-title">Contact</h3>
-                <ul class="footer-contact">
-                    <li><i class="fas fa-envelope"></i> ninoespe01@gmail.com</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Davao Oriental, Philippines</li>
-                    <li><i class="fas fa-phone"></i> Available upon request</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Neo | All rights reserved</p>
-            <p class="footer-signature">Designed & Built with </i> by Niño Espe</p>
-        </div>
-    </footer>
+</body>
+</html>
