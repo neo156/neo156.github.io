@@ -1,156 +1,60 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const track = document.querySelector('.carousel-track');
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dotsContainer = document.querySelector('.carousel-dots');
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let currentIndex = 0;
-    const getSlideHeight = () => slides[0].offsetHeight + 30; // Include gap
-    let isAnimating = false;
+  /* Skills: fill the bar and count the number up once, when it scrolls into view */
+  var skills = document.querySelectorAll(".skills li");
 
-    // Clone first slide twice - one for top and one for bottom
-    const firstSlideCloneTop = slides[0].cloneNode(true);
-    const firstSlideCloneBottom = slides[0].cloneNode(true);
-    const lastSlideClone = slides[slides.length - 1].cloneNode(true);
-    
-    track.appendChild(firstSlideCloneTop);
-    track.appendChild(firstSlideCloneBottom);
-    track.insertBefore(lastSlideClone, track.firstChild);
+  function countUp(el, target) {
+    if (reduce) { el.textContent = target + "%"; return; }
+    var start = null, duration = 1200;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(target * eased) + "%";
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
 
-    // Adjust initial position to show first real slide
-    track.style.transform = `translateY(-${getSlideHeight()}px)`;
-
-    // Create dots
-    slides.forEach((_, index) => {
-        const dot = document.createElement('div');
-        dot.classList.add('carousel-dot');
-        if (index === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(index));
-        dotsContainer.appendChild(dot);
+  if ("IntersectionObserver" in window) {
+    skills.forEach(function (li) {
+      li.querySelector(".pct").textContent = reduce ? li.dataset.level + "%" : "0%";
     });
+    var skillObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var li = entry.target;
+        li.classList.add("in");
+        countUp(li.querySelector(".pct"), parseInt(li.dataset.level, 10));
+        skillObserver.unobserve(li);
+      });
+    }, { threshold: 0.6 });
+    skills.forEach(function (li, i) {
+      li.style.transitionDelay = (i * 80) + "ms";
+      skillObserver.observe(li);
+    });
+  } else {
+    skills.forEach(function (li) { li.classList.add("in"); });
+  }
 
-    const dots = document.querySelectorAll('.carousel-dot');
+  /* Navigation: underline the link for the section currently in view */
+  var links = document.querySelectorAll("nav a");
+  var sections = Array.prototype.map.call(links, function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  });
 
-    function updateDots() {
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
+  if ("IntersectionObserver" in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + entry.target.id;
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
         });
-    }
-
-    function updateSlides() {
-        const allSlides = document.querySelectorAll('.carousel-slide');
-        allSlides.forEach((slide, index) => {
-            // Account for the cloned slides in the index calculation
-            const normalizedIndex = (index - 1 + slides.length) % slides.length;
-            slide.classList.toggle('active', normalizedIndex === currentIndex);
-        });
-    }
-
-    function goToSlide(index, smooth = true) {
-        if (isAnimating) return;
-        isAnimating = true;
-        currentIndex = index;
-        // Account for the extra clone at the bottom
-        const offset = currentIndex === 0 ? -getSlideHeight() : -(currentIndex + 1) * getSlideHeight();
-        track.style.transition = smooth ? 'transform 0.8s ease-in-out' : 'none';
-        track.style.transform = `translateY(${offset}px)`;
-        updateDots();
-        updateSlides();
-        
-        setTimeout(() => {
-            isAnimating = false;
-        }, 800);
-    }
-
-    function nextSlide() {
-        if (isAnimating) return;
-        currentIndex = (currentIndex + 1) % slides.length;
-        goToSlide(currentIndex);
-
-        // When reaching the last slide
-        if (currentIndex === slides.length - 1) {
-            setTimeout(() => {
-                track.style.transition = 'none';
-                // Move to the bottom clone of first slide
-                const offset = -(slides.length + 1) * getSlideHeight();
-                track.style.transform = `translateY(${offset}px)`;
-                setTimeout(() => {
-                    track.style.transition = 'transform 0.8s ease-in-out';
-                    // Then animate to the real first slide
-                    currentIndex = 0;
-                    goToSlide(0);
-                }, 50);
-            }, 800);
-        }
-    }
-
-    // Handle the transition end
-    track.addEventListener('transitionend', () => {
-        // If we're at the clone of the last slide, jump to the real last slide
-        if (currentIndex === -1) {
-            track.style.transition = 'none';
-            currentIndex = slides.length - 1;
-            const offset = -(currentIndex + 1) * getSlideHeight();
-            track.style.transform = `translateY(${offset}px)`;
-            setTimeout(() => {
-                track.style.transition = 'transform 0.8s ease-in-out';
-            }, 50);
-        }
-        // If we're at the bottom clone, jump to the real first slide
-        else if (currentIndex === 0 && track.style.transform.includes(`${-(slides.length + 1) * getSlideHeight()}`)) {
-            track.style.transition = 'none';
-            const offset = -getSlideHeight();
-            track.style.transform = `translateY(${offset}px)`;
-            setTimeout(() => {
-                track.style.transition = 'transform 0.8s ease-in-out';
-            }, 50);
-        }
-    });
-
-    // Initialize first slide as active
-    slides[0].classList.add('active');
-
-    // Auto-advance slides
-    const autoAdvance = setInterval(nextSlide, 4000);
-
-    // Pause auto-advance on hover
-    track.addEventListener('mouseenter', () => clearInterval(autoAdvance));
-    track.addEventListener('mouseleave', () => setInterval(nextSlide, 4000));
-
-    // Initial positioning
-    updateSlides();
-
-    // Handle resize
-    window.addEventListener('resize', () => {
-        goToSlide(currentIndex, false);
-    });
-
-    // Scroll indicator
-    const scrollIndicator = document.querySelector('.scroll-indicator');
-    
-    window.addEventListener('scroll', () => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const currentScroll = window.scrollY;
-        const scrollPercentage = (currentScroll / maxScroll) * 100;
-        scrollIndicator.style.transform = `scaleX(${scrollPercentage / 100})`;
-    });
-
-    // Smooth reveal animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('reveal');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.work-box, .work-box-web, .edu, .skill').forEach(el => {
-        el.classList.add('hidden');
-        observer.observe(el);
-    });
-}); 
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { if (s) navObserver.observe(s); });
+  }
+})();
